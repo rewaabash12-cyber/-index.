@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زارا للملابس النسائية - ZARA</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 0; background-color: #f4f4f4; color: #1a1a1a; }
+        header { background-color: #000; color: white; padding: 40px; text-align: center; letter-spacing: 5px; }
+        .nav-bar { background: white; padding: 15px; text-align: center; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 100; }
+        .container { max-width: 1100px; margin: 20px auto; padding: 20px; }
+        
+        /* تنسيق الأزرار */
+        .main-btn { 
+            padding: 15px 30px; margin: 10px; font-size: 16px; cursor: pointer; 
+            background: white; border: 1px solid #000; transition: 0.4s;
+            font-weight: bold; text-transform: uppercase;
+        }
+        .main-btn:hover { background: #000; color: white; }
+
+        .section { background: white; padding: 30px; border-radius: 8px; margin-top: 20px; display: none; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .product-card { border: 1px solid #eee; padding: 15px; margin: 10px; display: inline-block; width: 200px; text-align: center; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ZARA</h1>
+        <p>مجموعة الملابس النسائية الحصرية</p>
+    </header>
+
+    <div class="nav-bar">
+        <button class="main-btn" onclick="showSection('about')">تعريف بالشركة</button>
+        <button class="main-btn" onclick="showSection('products')">عرض المنتجات</button>
+        <button class="main-btn" onclick="showSection('add-product')">إضافة منتج جديد</button>
+        <button class="main-btn" onclick="contactUs()">مراسلتنا (واتساب)</button>
+    </div>
+
+    <div class="container">
+        <div id="about" class="section">
+            <h2>حول زارا (ZARA) 🖤</h2>
+            <p>تعتبر زارا واحدة من أكبر شركات الأزياء العالمية، نحن متخصصون في تقديم أحدث صيحات الموضة النسائية بجودة عالية وتصاميم عصرية تناسب كل امرأة تبحث عن التميز.</p>
+        </div>
+
+        <div id="products" class="section">
+            <h2>منتجاتنا المتاحة 👗</h2>
+            <div id="product-list">
+                <div class="product-card">
+                    <p><b>فستان سهرة أسود</b></p>
+                    <p>السعر: 250 ريال</p>
+                </div>
+                <div class="product-card">
+                    <p><b>قميص حرير أبيض</b></p>
+                    <p>السعر: 180 ريال</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="add-product" class="section">
+            <h2>إضافة منتج جديد للموقع ➕</h2>
+            <input type="text" id="p-name" placeholder="اسم المنتج (مثلاً: تنورة صيفية)">
+            <input type="number" id="p-price" placeholder="السعر">
+            <button class="main-btn" onclick="addNewProduct()">تأكيد الإضافة للموقع</button>
+        </div>
+    </div>
+
+    <script>
+        // وظيفة التبديل بين الأقسام
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        // وظيفة المراسلة (واتساب)
+        function contactUs() {
+            const phone = "966500000000"; // استبدلي هذا الرقم برقم الشركة الحقيقي
+            const msg = "مرحباً زارا، أود الاستفسار عن الموديلات الجديدة.";
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // وظيفة إضافة منتج جديد برمجياً
+        function addNewProduct() {
+            const name = document.getElementById('p-name').value;
+            const price = document.getElementById('p-price').value;
+
+            if(name && price) {
+                const list = document.getElementById('product-list');
+                const newDiv = document.createElement('div');
+                newDiv.className = 'product-card';
+                newDiv.innerHTML = `<p><b>${name}</b></p><p>السعر: ${price} ريال</p>`;
+                list.appendChild(newDiv);
+                
+                alert("تمت إضافة المنتج بنجاح إلى قائمة العرض!");
+                showSection('products'); // الانتقال لعرض المنتجات بعد الإضافة
+            } else {
+                alert("يرجى ملء جميع الخانات");
+            }
+        }
+    </script>
+
+</body>
+</html>
